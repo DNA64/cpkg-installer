@@ -1,6 +1,6 @@
 # cpkg-installer
 
-A package manager for the classic mini consoles: install, update and remove mods on a NES Classic, SNES Classic, Super Famicom Classic or Genesis Mini that has been modded with [Hakchi2 CE](https://github.com/TeamShinkansen/Hakchi2-CE).
+A (w.i.p.) package manager for the classic mini consoles: install, update and remove mods on a NES Classic, SNES Classic, Super Famicom Classic or Genesis Mini that has been modded with [Hakchi2 CE](https://github.com/TeamShinkansen/Hakchi2-CE).
 
 It works the way Cydia or APT does. Packages have versions and dependencies, come from repositories, and can be removed cleanly. The packages are `.cpkg` files (CommunityPKG: community-powered packages for classic consoles), and [opkg](https://git.yoctoproject.org/opkg) does the installing on the console.
 
