@@ -1,0 +1,1 @@
+Page one: this file lives in a content package.

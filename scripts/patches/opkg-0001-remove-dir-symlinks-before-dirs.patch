@@ -1,0 +1,50 @@
+diff --git a/libopkg/opkg_remove.c b/libopkg/opkg_remove.c
+index 5254388..bbbfff2 100644
+--- a/libopkg/opkg_remove.c
++++ b/libopkg/opkg_remove.c
+@@ -135,22 +135,9 @@ void remove_data_files_and_list(pkg_t * pkg)
+         file_hash_remove(file_name);
+     }
+ 
+-    /* Remove empty directories */
++    /* Remove symlinks to directories first, then empty directories: a symlink
++     * still sitting in a directory would otherwise stop it from being removed. */
+     if (!opkg_config->noaction) {
+-        do {
+-            removed_a_dir = 0;
+-            for (iter = str_list_first(&installed_dirs); iter;
+-                    iter = str_list_next(&installed_dirs, iter)) {
+-                file_name = (char *)iter->data;
+-
+-                r = rmdir(file_name);
+-                if (r == 0) {
+-                    opkg_msg(INFO, "Deleting %s.\n", file_name);
+-                    removed_a_dir = 1;
+-                    str_list_remove(&installed_dirs, &iter);
+-                }
+-            }
+-        } while (removed_a_dir);
+         do {
+             removed_a_dir_symlink = 0;
+             for (iter = str_list_first(&installed_dirs_symlinks); iter;
+@@ -165,6 +152,20 @@ void remove_data_files_and_list(pkg_t * pkg)
+                 }
+             }
+         } while (removed_a_dir_symlink);
++        do {
++            removed_a_dir = 0;
++            for (iter = str_list_first(&installed_dirs); iter;
++                    iter = str_list_next(&installed_dirs, iter)) {
++                file_name = (char *)iter->data;
++
++                r = rmdir(file_name);
++                if (r == 0) {
++                    opkg_msg(INFO, "Deleting %s.\n", file_name);
++                    removed_a_dir = 1;
++                    str_list_remove(&installed_dirs, &iter);
++                }
++            }
++        } while (removed_a_dir);
+     }
+ 
+     pkg_free_installed_files(pkg);

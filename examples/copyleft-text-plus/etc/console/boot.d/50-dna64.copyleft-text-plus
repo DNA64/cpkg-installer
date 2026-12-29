@@ -1,0 +1,27 @@
+#!/bin/sh
+# Copyleft Text+ (dna64.copyleft-text-plus), run at boot by console-base.
+# Converted from the copyleft_text_plus hmod (preinit script p8026_copyleft):
+# the hmod ran in hakchi's preinit with paths under $mountpoint and hakchi's
+# mount_bind; this runs on the booted system with plain paths and mount -o bind.
+case "$1" in start|"") ;; *) exit 0 ;; esac
+
+[ -f /var/version ] && . /var/version
+copyleft_text='THIS MODDED SYSTEM IS NOT FOR RESALE!\\n\\nThis console was modded using the free Hakchi2 CE software. If you purchased an already modded system, you may have been scammed.\\n\\nHAKCHI2 CE SYSTEM INFORMATION:\\n\\n'
+copyleft_cache=/var/copyleft
+
+# Storage information, in MB
+storage_line=$(df "$(hakchi findGameSyncStorage)" | tail -n 1)
+total_size=$(echo "$storage_line" | awk '{printf "%.2f", $2 / 1024}')
+used_space=$(echo "$storage_line" | awk '{printf "%.2f", $3 / 1024}')
+free_space=$(echo "$storage_line" | awk '{printf "%.2f", $4 / 1024}')
+
+# Version and storage information
+msg_text=${copyleft_text}'Boot Version='${bootVersion}'\\nHakchi Version='${hakchiVersion}'\\nKernel Version='${kernelVersion}'\\n\\nTotal Storage Size - '${total_size}' MB\\nUsed Storage Space - '${used_space}' MB\\nFree Storage Space - '${free_space}' MB\\n\\n\\nScroll down to view IP notice..\\n'
+
+find /usr/share/ -name "strings.*" -print | while read -r l; do
+  modified_string_filename="$copyleft_cache/${l#/usr/share/}"
+  mkdir -p "$(dirname "$modified_string_filename")"
+  sed -e "s/\"sys_copyright_games_HeadText\": \"\",/\"sys_copyright_games_HeadText\": \"${msg_text}\",/g" "$l" > "$modified_string_filename"
+  mount -o bind "$modified_string_filename" "$l"
+done
+exit 0

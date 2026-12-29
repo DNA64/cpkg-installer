@@ -1,0 +1,50 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # Everything, including installs with the real ARM opkg on an emulated console.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # The central repository's checks use Mod Hub Studio's rules.
+      - uses: actions/checkout@v7
+        with:
+          repository: DNA64/ModHubStudio
+          path: studio
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y qemu-user
+      - run: npm ci --omit=dev
+        working-directory: studio
+      - run: npm ci
+      - run: npm test
+        env:
+          STUDIO: ${{ github.workspace }}/studio
+
+  # Most people run it on Windows: build it there and make a package.
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: node dist\cpkg-installer.cjs build examples\hello --out packages
+      - run: node dist\cpkg-installer.cjs check packages\dna64.hello_1.0.0_all.cpkg
+      - run: node dist\cpkg-installer.cjs sources

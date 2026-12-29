@@ -1,0 +1,14 @@
+rootfs / rootfs rw 0 0
+devtmpfs /dev devtmpfs rw,relatime,size=117288k,nr_inodes=29322,mode=755 0 0
+proc /proc proc rw,relatime 0 0
+sys /sys sysfs rw,relatime 0 0
+devpts /dev/pts devpts rw,relatime,gid=5,mode=620,ptmxmode=000 0 0
+tmpfs /dev/shm tmpfs rw,relatime,mode=077 0 0
+/dev/nandd /newroot ext4 ro,noatime,errors=remount-ro,data=ordered 0 0
+tmpfs /var tmpfs rw,nosuid,nodev,relatime,mode=755 0 0
+/dev/nandd /var/squashfs ext4 ro,noatime,errors=remount-ro,data=ordered 0 0
+/dev/nande /var/lib ext4 rw,nosuid,nodev,noatime,data=ordered 0 0
+rootfs / overlayfs rw,noatime,lowerdir=/newroot,upperdir=/var/lib/hakchi/rootfs 0 0
+usbfs /proc/bus/usb usbfs rw,relatime 0 0
+tmpfs /tmp tmpfs rw,relatime 0 0
+tmpfs /run tmpfs rw,nosuid,nodev,relatime,mode=755 0 0

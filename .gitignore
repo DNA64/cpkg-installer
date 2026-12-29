@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+*.zip
+
+# Your own files (the tool is portable: they sit in its folder)
+data/*
+!data/README.txt
+hmods/*
+!hmods/README.txt
+packages/
+*.cpkg
+*.hmod

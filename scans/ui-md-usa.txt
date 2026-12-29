@@ -1,0 +1,4 @@
+# ipk-installer 0.10.0 paths --scan
+type md-usa
+etc/clover/ui -
+menu folders -

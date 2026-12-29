@@ -1,0 +1,4 @@
+# Scripts and package files run on the consoles, so they keep Unix line endings
+# on Windows too.
+* text=auto eol=lf
+console/opkg binary

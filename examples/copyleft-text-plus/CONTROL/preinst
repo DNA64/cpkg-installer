@@ -1,0 +1,9 @@
+#!/bin/sh
+# The hmod versions do the same job at boot and would get there first.
+for f in /etc/preinit.d/p7071_copyleft /etc/preinit.d/p8026_copyleft; do
+  if [ -e "$f" ]; then
+    echo "A copyleft hmod is installed ($f). Uninstall it in Hakchi2 CE first, then install this package again."
+    exit 1
+  fi
+done
+exit 0

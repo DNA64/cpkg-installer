@@ -1,0 +1,8 @@
+#!/bin/sh
+P=/usr/share/dna64-notes/pages
+if [ ! -d "$P/" ]; then
+  echo "The notes' content isn't available (is the drive plugged in?)"
+  exit 1
+fi
+echo "Pages are in: $(readlink -f "$P")"
+for f in "$P"/*.txt; do echo "--- ${f##*/}"; cat "$f"; done

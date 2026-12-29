@@ -1,0 +1,1 @@
+Page two: on a drive if one is mounted, otherwise on internal storage.

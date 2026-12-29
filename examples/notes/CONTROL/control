@@ -1,0 +1,15 @@
+Package: dna64.notes
+Version: 1.0.0
+Architecture: all
+Maintainer: DNA64 <4770097+DNA64@users.noreply.github.com>
+Description: Reads pages of text from its content package
+ Shows how Data-Paths works: the pages become a separate content
+ package that goes on the drive when one is mounted, and the program
+ reads them through a link.
+Section: tools
+License: MIT
+Console: nes, snes, md
+Display-Name: Notes
+Creator: DNA64
+Data-Paths:
+ /usr/share/dna64-notes/pages

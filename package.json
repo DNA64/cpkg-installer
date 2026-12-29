@@ -1,0 +1,29 @@
+{
+  "name": "cpkg-installer",
+  "version": "0.39.0",
+  "description": "Install CommunityPKG (.cpkg) packages on NES, SNES and Genesis mini consoles modded with Hakchi2 CE",
+  "main": "src/cli.js",
+  "scripts": {
+    "build": "esbuild src/cli.js --bundle --platform=node --target=node18 --format=cjs --external:cpu-features --external:*.node --outfile=dist/cpkg-installer.cjs && esbuild src/ci.js --bundle --platform=node --target=node20 --format=cjs --external:cpu-features --external:*.node --outfile=dist/cpkg-ci.cjs",
+    "pretest": "npm run build",
+    "test": "node --test test/installer.test.js test/ci.test.js"
+  },
+  "dependencies": {
+    "multicast-dns": "^7.2.5",
+    "ssh2": "^1.17.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true,
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DNA64/cpkg-installer.git"
+  },
+  "homepage": "https://github.com/DNA64/cpkg-installer",
+  "bugs": "https://github.com/DNA64/cpkg-installer/issues"
+}

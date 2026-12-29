@@ -1,0 +1,37 @@
+name: Release
+
+# When a release is published on GitHub (tag v<version>, as in package.json), this
+# tests it, builds the zip people download, and attaches it to the release, along
+# with cpkg-ci.cjs, the tool central repositories run.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check that the tag matches package.json
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          V="v$(node -p "require('./package.json').version")"
+          [ "$TAG" = "$V" ] || { echo "::error::The release's tag is $TAG, but package.json says $V"; exit 1; }
+      - run: sudo apt-get update && sudo apt-get install -y qemu-user zip
+      - run: npm ci
+      - run: npm test
+      - run: sh scripts/make-zip.sh
+      - name: Attach the files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" cpkg-installer-*.zip dist/cpkg-ci.cjs --repo "$GITHUB_REPOSITORY" --clobber
